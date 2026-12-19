@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Struggling for Peace — Handcrafted Keepsakes &amp; Poetry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --surface: #F3EEE6;
+      --olive: #3B4A35;
+      --charcoal: #222222;
+      --muted: #5C5852;
+      --crimson: #8B2635;
+      --border: #E0D9CE;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--charcoal);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 300;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 247, 242, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand-mark {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--olive);
+      letter-spacing: 0.01em;
+    }
+
+    nav {
+      display: flex;
+      gap: 1.5rem;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    nav a:hover {
+      color: var(--crimson);
+    }
+
+    /* Shared Container & Section Spacing */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    section {
+      padding: 5.5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--crimson);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 2.85rem);
+      line-height: 1.15;
+      color: var(--olive);
+      margin-bottom: 1rem;
+    }
+
+    .section-lead {
+      max-width: 620px;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-top: 2rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.85rem 1.75rem;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background-color: var(--olive);
+      color: #FAF7F2;
+      border: 1px solid var(--olive);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--crimson);
+      border-color: var(--crimson);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--charcoal);
+      border: 1px solid var(--charcoal);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--charcoal);
+      color: var(--bg);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 6rem 0 5.5rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 6vw, 4.4rem);
+      line-height: 1.05;
+      color: var(--olive);
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-tagline {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.4rem;
+      color: var(--crimson);
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-handle {
+      margin-top: 1.5rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .hero-handle a {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2px;
+    }
+
+    .hero-handle a:hover {
+      color: var(--crimson);
+      border-color: var(--crimson);
+    }
+
+    /* Image Slots */
+    .img-slot {
+      width: 100%;
+      background-color: var(--surface);
+      border: 1px dashed #CBC2B4;
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .img-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .ratio-4-5 {
+      aspect-ratio: 4 / 5;
+    }
+
+    .ratio-1-1 {
+      aspect-ratio: 1 / 1;
+    }
+
+    /* Story */
+    .story-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .story-text p {
+      margin-bottom: 1.15rem;
+      color: var(--charcoal);
+      font-size: 1rem;
+    }
+
+    .story-quote {
+      margin-top: 2rem;
+      padding-left: 1.25rem;
+      border-left: 2px solid var(--crimson);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.35rem;
+      color: var(--olive);
+    }
+
+    .story-sig {
+      display: block;
+      margin-top: 0.5rem;
+      font-family: 'Inter', sans-serif;
+      font-style: normal;
+      font-size: 0.85rem;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    /* Catalog */
+    .catalog-group {
+      margin-top: 3.5rem;
+    }
+
+    .catalog-group-title {
+      font-size: 1.65rem;
+      color: var(--olive);
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.75rem;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 2rem;
+    }
+
+    .product-card {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-meta {
+      padding-top: 1rem;
+    }
+
+    .product-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--charcoal);
+      line-height: 1.25;
+    }
+
+    .product-price {
+      margin-top: 0.35rem;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--crimson);
+    }
+
+    .product-note {
+      margin-top: 0.25rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Bundles */
+    .bundle-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 2.5rem;
+    }
+
+    .bundle-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 2.25rem;
+    }
+
+    .bundle-card h3 {
+      font-size: 1.6rem;
+      color: var(--olive);
+      margin-bottom: 0.65rem;
+    }
+
+    .bundle-card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Order Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2.5rem;
+      margin-top: 2.75rem;
+    }
+
+    .step-num {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2.2rem;
+      color: var(--crimson);
+      line-height: 1;
+      margin-bottom: 0.75rem;
+    }
+
+    .step-card h3 {
+      font-size: 1.4rem;
+      color: var(--olive);
+      margin-bottom: 0.5rem;
+    }
+
+    .step-card p {
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .order-footnote {
+      margin-top: 2.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    /* Footer */
+    footer {
+      padding: 3rem 0;
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .footer-brand {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.4rem;
+      color: var(--olive);
+      margin-bottom: 0.4rem;
+    }
+
+    .footer-links {
+      margin: 0.5rem 0 1rem;
+      display: flex;
+      justify-content: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a:hover {
+      color: var(--crimson);
+    }
+
+    /* Mobile Adjustments */
+    @media (max-width: 820px) {
+      .hero-grid,
+      .story-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+
+      .hero {
+        padding: 4rem 0;
+      }
+
+      section {
+        padding: 4rem 0;
+      }
+
+      nav {
+        gap: 1rem;
+        font-size: 0.76rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-inner">
+      <a href="#top" class="brand-mark">Struggling for Peace</a>
+      <nav>
+        <a href="#story">Story</a>
+        <a href="#catalog">Catalog</a>
+        <a href="#bundles">Bundles</a>
+        <a href="#order">Order</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <span class="section-label">Lahore, Pakistan &bull; Handcrafted Keepsakes</span>
+        <h1>Struggling for Peace</h1>
+        <p class="hero-tagline">Handcrafted keepsakes, memory, and poetry.</p>
+        <p class="section-lead">
+          An artisanal collection of Palestine-themed accessories, symbolic charms, and self-authored poetry bookmarks—thoughtfully put together for everyday reflection.
+        </p>
+        <div class="btn-row">
+          <a href="#catalog" class="btn btn-primary">Explore the Collection</a>
+          <a href="mailto:strugglingforpeace04@gmail.com?subject=Order%20Inquiry%20-%20Struggling%20for%20Peace" class="btn btn-secondary">Order via Email</a>
+        </div>
+        <p class="hero-handle">
+          Follow along on Instagram: <a href="https://instagram.com/Strugglingforpeace2" target="_blank" rel="noopener">@Strugglingforpeace2</a>
+        </p>
+      </div>
+      <div class="img-slot ratio-4-5">
+        <!-- Replace this text with: <img src="images/hero.jpg" alt="Struggling for Peace flat-lay"> -->
+        <span>4:5 Editorial Photo<br>(images/hero.jpg)</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Story -->
+  <section id="story">
+    <div class="container story-grid">
+      <div class="img-slot ratio-4-5">
+        <!-- Replace this text with: <img src="images/story.jpg" alt="Poetry bookmarks and handcrafted pieces"> -->
+        <span>4:5 Story Flat-Lay<br>(images/story.jpg)</span>
+      </div>
+      <div class="story-text">
+        <span class="section-label">Our Story</span>
+        <h2 class="section-title">From quiet pages to keepsakes you can carry.</h2>
+        <p>
+          <em>Struggling for Peace</em> began as a personal space for original poetry, history, and reflection—a way to hold onto meaning through words. Over time, that space grew into something tactile: handcrafted pieces made with care in Lahore.
+        </p>
+        <p>
+          Every bookmark is printed from original writing on thick 350 GSM cardstock, and every charm, hijab pin, keychain, and bracelet is assembled to serve as a small, dignified reminder of remembrance and resilience.
+        </p>
+        <blockquote class="story-quote">
+          “Some pieces are meant to mark a page; others are meant to keep a memory close.”
+          <span class="story-sig">— Ulyya Fatıme</span>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Catalog -->
+  <section id="catalog">
+    <div class="container">
+      <span class="section-label">The Collection</span>
+      <h2 class="section-title">Featured Catalog</h2>
+      <p class="section-lead">All prices are listed in PKR. To place an order, note the items you’d like and email them directly to us.</p>
+
+      <!-- Group 1: Bookmarks & Stickers -->
+      <div class="catalog-group">
+        <h3 class="catalog-group-title">Bookmarks &amp; Stickers</h3>
+        <div class="product-grid">
+          <div class="product-card">
+            <div class="img-slot ratio-1-1"><span>1:1 Photo<br>Poetry Bookmark</span></div>
+            <div class="product-meta">
+              <div class="product-name">Self-Written Poetry Bookmark</div>
+              <div class="product-price">PKR 250</div>
+              <div class="product-note">Premium 350 GSM cardstock</div>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="img-slot ratio-1-1"><span>1:1 Photo<br>Single Sticker</span></div>
+            <div class="product-meta">
+              <div class="product-name">Single Vinyl Sticker</div>
+              <div class="product-price">PKR 80</div>
+              <div class="product-note">Individual die-cut design</div>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="img-slot ratio-1-1"><span>1:1 Photo<br>Sticker Sheet</span></div>
+            <div class="product-meta">
+              <div class="product-name">Sticker Sheet</div>
+              <div class="product-price">PKR 300</div>
+              <div class="product-note">Curated mini-sheet collection</div>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="img-slot ratio-1-1"><span>1:1 Photo<br>Sticker Pack</span></div>
+            <div class="product-meta">
+              <div class="product-name">Sticker Pack (5 Pieces)</div>
+              <div class="product-price">PKR 400</div>
+              <div class="product-note">Assorted set of 5 stickers</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Group 2: Pins & Charms -->
+      <div class="catalog-group">
+        <h3 class="catalog-group-title">Pins &amp; Charms</h3>
+        <div class="product-grid">
+          <div class="product-card">
+            <div class="img-slot ratio-1-1"><span>1:1 Photo<br>Acrylic Pin</span></div>
+            <div class="product-meta">
+              <div class="product-name">Acrylic Pin</div>
+              <div class="product-price">PKR 450 – 500</div>
+              <div class="product-note">Custom cut with secure backing</div>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="img-slot ratio-1-1"><span>1:1 Photo<br>Single Hijab Pin</span></div>
+            <div class="product-meta">
+              <div class="product-name">Hijab Pin (Single Charm)</div>
+              <div class="product-price">PKR 300</div>
+              <div class="product-note">Minimalist everyday accent</div>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="img-slot ratio-1-1"><span>1:1 Photo<br>Multi-Charm Hijab Pin</span></div>
+            <div class="product-meta">
+              <div class="product-name">Hijab Pin (Multi-Charm / Deluxe)</div>
+              <div class="product-price">PKR 450 – 550</div>
+              <div class="product-note">Base PKR 300 + extra charm</div>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="img-slot ratio-1-1"><span>1:1 Photo<br>Phone Case Charm</span></div>
+            <div class="product-meta">
+              <div class="product-name">Phone Case Charm (Single Charm)</div>
+              <div class="product-price">PKR 400</div>
+              <div class="product-note">Extra acrylic/metal charm add-on: PKR 100 – 250</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Group 3: Keychains & Bracelets -->
+      <div class="catalog-group">
+        <h3 class="catalog-group-title">Keychains &amp; Bracelets</h3>
+        <div class="product-grid">
+          <div class="product-card">
+            <div class="img-slot ratio-1-1"><span>1:1 Photo<br>Wooden Keychain</span></div>
+            <div class="product-meta">
+              <div class="product-name">Wooden Keychain</div>
+              <div class="product-price">PKR 400</div>
+              <div class="product-note">Lightweight natural finish</div>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="img-slot ratio-1-1"><span>1:1 Photo<br>Acrylic Keychain</span></div>
+            <div class="product-meta">
+              <div class="product-name">Acrylic Keychain</div>
+              <div class="product-price">PKR 450</div>
+              <div class="product-note">Glossy custom-cut acrylic</div>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="img-slot ratio-1-1"><span>1:1 Photo<br>Metal Keychain</span></div>
+            <div class="product-meta">
+              <div class="product-name">Metal Keychain</div>
+              <div class="product-price">PKR 750</div>
+              <div class="product-note">Durable heirloom-style finish</div>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="img-slot ratio-1-1"><span>1:1 Photo<br>Handcrafted Bracelet</span></div>
+            <div class="product-meta">
+              <div class="product-name">Handcrafted Bracelet</div>
+              <div class="product-price">PKR 350 / PKR 450</div>
+              <div class="product-note">Beaded (350) &bull; With Charm (450)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Curated Bundles -->
+  <section id="bundles">
+    <div class="container">
+      <span class="section-label">Pairings &amp; Requests</span>
+      <h2 class="section-title">Curated Bundles &amp; Custom Orders</h2>
+      <div class="bundle-grid">
+        <div class="bundle-card">
+          <h3>Reader’s &amp; Modest Combo</h3>
+          <p>
+            Pair a 350 GSM self-written poetry bookmark with a single-charm hijab pin or sticker pack for a thoughtful gift set. Mention your preferred poem or charm design when emailing.
+          </p>
+        </div>
+        <div class="bundle-card">
+          <h3>Custom Multi-Charm Requests</h3>
+          <p>
+            Want extra acrylic or metal charms added to your hijab pin or phone case charm? Let us know your combination in your order email and we’ll confirm the exact total before payment.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How to Order -->
+  <section id="order">
+    <div class="container">
+      <span class="section-label">Direct Ordering</span>
+      <h2 class="section-title">How to Order</h2>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <h3>Choose Your Pieces</h3>
+          <p>Pick your items, quantities, and any charm or bookmark preferences from the catalog above.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <h3>Email Your Order</h3>
+          <p>Send your list along with your name, city, and delivery address to <a href="mailto:strugglingforpeace04@gmail.com" style="color: var(--crimson); border-bottom: 1px solid var(--border);">strugglingforpeace04@gmail.com</a>.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <h3>Confirm Payment</h3>
+          <p>Pay via JazzCash, EasyPaisa, or bank/wallet transfer. Payment details are shared directly via email.</p>
+        </div>
+      </div>
+      <div class="btn-row">
+        <a href="mailto:strugglingforpeace04@gmail.com?subject=New%20Order%20-%20Struggling%20for%20Peace" class="btn btn-primary">Send Order Email</a>
+      </div>
+      <p class="order-footnote">Nationwide delivery across Pakistan from Lahore. Courier charges are calculated separately.</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-brand">Struggling for Peace</div>
+      <div class="footer-links">
+        <a href="https://instagram.com/Strugglingforpeace2" target="_blank" rel="noopener">@Strugglingforpeace2</a>
+        <a href="mailto:strugglingforpeace04@gmail.com">strugglingforpeace04@gmail.com</a>
+      </div>
+      <div>&copy; 2026 Ulyya Fatıme. All rights reserved.</div>
+    </div>
+  </footer>
+
+</body>
+</html>
+
+ 
+
+
+
